@@ -1,7 +1,11 @@
-# Dino RL — DQN de verdad, entrenado aparte y cargado en la demo
+# Cómo aprende un dinosaurio a esquivar cactus y pterodáctilos con Reinforcement Learning
 
-El proyecto quedó en dos scripts, como pidió Cesar: el entrenamiento vive
-aparte y la aplicación carga los pesos ya entrenados.
+Código del post de Substack de [@cesarzammar](https://cesarzammar.substack.com):
+un agente DQN que aprende a jugar al Dino de Chrome, de novato (ε=0.60) a
+experto entrenado.
+
+El proyecto está organizado en dos partes: el entrenamiento se ejecuta como
+un script independiente y la aplicación carga los pesos ya entrenados.
 
 ## Archivos
 
@@ -13,10 +17,29 @@ aparte y la aplicación carga los pesos ya entrenados.
 | `app_dino.py` | La demo NiceGUI original, ahora con el modo experto conectado a la red entrenada. Sin pesos, usa la heurística de referencia y lo dice en pantalla. |
 | `requirements.txt` | Dependencias (torch CPU, gymnasium, numpy, matplotlib, nicegui). |
 
+## Cómo correrlo
+
+Todo se maneja con `make`, con aprovisionamiento por `uv` y Python 3.12.3
+(misma plantilla que mis otros proyectos):
+
+```bash
+make                 # instala uv si falta y sincroniza dependencias (uv sync)
+make help            # lista todos los targets
+make train           # entrena el DQN (1200 episodios por defecto)
+make train EPISODES=2000 SEED=7   # con otros hiperparámetros
+make demo            # corre la demo interactiva con el DQN entrenado
+make decode-weights  # decodifica pesos y figura desde base64
+make clean           # borra el .venv
+```
+
+Las dependencias viven en `pyproject.toml` y están fijadas en `uv.lock`.
+Python 3.12.3 queda fijado en `.python-version`.
+
 ## Entrenar
 
 ```bash
-python -m venv .venv && .venv/bin/pip install -r requirements.txt
+make train
+# o directo, si el entorno ya está sincronizado:
 .venv/bin/python train_dqn.py            # 1200 episodios, CPU
 .venv/bin/python train_dqn.py --episodes 2000 --seed 7
 ```
@@ -30,9 +53,9 @@ Salidas del entrenamiento:
 - `training_log.json` — hiperparámetros, tiempos y resultados.
 - `eval_results.json` — evaluación final, 30 episodios: agente entrenado vs novato ε=0.60.
 
-> Nota: los pesos (`.pt`) y la figura (`.png`) son binarios y el conector
-> de GitHub no puede subir binarios, así que en el repo van guardados como
-> base64 (`.pt.b64`, `.png.b64`). Para recuperarlos:
+> Nota: los pesos (`.pt`) y la figura (`.png`) son binarios y se guardan
+> como base64 (`.pt.b64`, `.png.b64`) para poder versionarlos en el repo.
+> Para recuperarlos:
 >
 > ```bash
 > base64 -d dqn_dino.pt.b64 > dqn_dino.pt
@@ -54,11 +77,12 @@ Salidas del entrenamiento:
 ## Correr la demo
 
 ```bash
-.venv/bin/pip install nicegui
+make demo
+# o directo:
 .venv/bin/python app_dino.py
 ```
 
-El letrero del modo experto dice `DQN EXPERTO ✓ ENTRENADO` cuando cargó
+El indicador del modo experto muestra `DQN EXPERTO ✓ ENTRENADO` cuando cargó
 `dqn_dino.pt`, y `DQN EXPERTO (heurística)` si no hay pesos.
 
 ## Resultados (corrida real, 2026-12-03, semilla 42)
@@ -73,6 +97,6 @@ El letrero del modo experto dice `DQN EXPERTO ✓ ENTRENADO` cuando cargó
 - El 1 100 es el tope de la medición (5 000 pasos × 0.22 por paso): el agente
   sobrevive los 5 000 pasos sin morir en los 30 episodios. No es su límite,
   es hasta donde mide la evaluación.
-- La media móvil de entrenamiento se queda baja (~65–110) aunque el agente ya
+- La media móvil de entrenamiento permanece baja (~65–110) aunque el agente ya
   aprendió: con ε=0.05 sigue tomando acciones al azar que lo matan. La
   evaluación voraz es la medida limpia, no el score de entrenamiento.
