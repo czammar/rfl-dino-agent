@@ -100,3 +100,5 @@ El indicador del modo experto muestra `DQN EXPERTO ✓ ENTRENADO` cuando cargó
 - La media móvil de entrenamiento permanece baja (~65–110) aunque el agente ya
   aprendió: con ε=0.05 sigue tomando acciones al azar que lo matan. La
   evaluación voraz es la medida limpia, no el score de entrenamiento.
+
+![Curva de aprendizaje: score por episodio, media móvil (50) y evaluaciones voraces](training_curve.png)
