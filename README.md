@@ -1,6 +1,6 @@
 # Cómo aprende un dinosaurio a esquivar cactus y pterodáctilos con Reinforcement Learning
 
-Código del post de Substack de [@cesarzammar](https://cesarzammar.substack.com):
+Código del post de Substack de [¿Cómo un agente aprende a controlar un dinosaurio para esquivar cactus y pterodáctilos?](https://cesarzammar.substack.com/p/como-un-agente-aprende-a-controlar?r=2iqk5m):
 un agente DQN que aprende a jugar al Dino de Chrome, de novato (ε=0.60) a
 experto entrenado.
 
