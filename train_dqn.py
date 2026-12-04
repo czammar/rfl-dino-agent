@@ -294,13 +294,14 @@ def main():
 
     eps_arr = np.array([h["episode"] for h in history])
     scores = np.array([h["score"] for h in history])
-    roll = np.convolve(scores, np.ones(50) / 50, mode="valid")
     eval_eps = [h["episode"] for h in history if h["eval_mean"] is not None]
     eval_vals = [h["eval_mean"] for h in history if h["eval_mean"] is not None]
 
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(12, 6.75), sharex=True)
     ax1.plot(eps_arr, scores, color="#94A3B8", linewidth=0.7, alpha=0.7, label="Score por episodio")
-    ax1.plot(eps_arr[49:], roll, color="#2563EB", linewidth=2, label="Media móvil (50 ep.)")
+    if len(scores) >= 50:
+        roll = np.convolve(scores, np.ones(50) / 50, mode="valid")
+        ax1.plot(eps_arr[49:], roll, color="#2563EB", linewidth=2, label="Media móvil (50 ep.)")
     ax1.plot(eval_eps, eval_vals, "o-", color="#0EA5E9", linewidth=1.5,
              markersize=4, label="Evaluación voraz (10 ep.)")
     ax1.set_ylabel("Score")
