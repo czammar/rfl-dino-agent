@@ -1,0 +1,18 @@
+[project]
+name = "rfl-dino-agent"
+version = "0.1.0"
+description = "DQN agent that learns to play the Chrome dinosaur game"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.15.0",
+    "gymnasium>=1.4.0",
+    "numpy>=2.5.5",
+    "matplotlib>=3.8.0",
+    "nicegui>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
